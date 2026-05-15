@@ -1,0 +1,7 @@
+resources:
+  - configmap.yaml
+  - secret.example.yaml
+  - order-api-deployment.yaml
+  - order-api-service.yaml
+  - order-worker-deployment.yaml
+  - analytics-worker-deployment.yaml

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-worker
+  template:
+    metadata:
+      labels:
+        app: order-worker
+    spec:
+      containers:
+        - name: order-worker
+          image: event-driven-order-platform:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python"]
+          args: ["-m", "order_platform.workers.order_worker"]
+          envFrom:
+            - configMapRef:
+                name: order-platform-config
+            - secretRef:
+                name: order-platform-secret
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

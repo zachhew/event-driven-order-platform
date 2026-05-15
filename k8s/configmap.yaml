@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: order-platform-config
+data:
+  APP_NAME: "Event Driven Order Platform"
+  APP_ENV: "kubernetes"
+  LOG_LEVEL: "INFO"
+  POSTGRES_HOST: "postgres.example.internal"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "orders"
+  REDIS_URL: "redis://redis.example.internal:6379/0"
+  MONGODB_URL: "mongodb://mongodb.example.internal:27017"
+  MONGODB_DB: "order_events"
+  KAFKA_BOOTSTRAP_SERVERS: "redpanda.example.internal:9092"
+  KAFKA_ORDER_EVENTS_TOPIC: "order.events"
+  KAFKA_DLQ_TOPIC: "order.events.dlq"
+  KAFKA_ORDER_WORKER_GROUP: "order-worker-group"
+  KAFKA_ANALYTICS_WORKER_GROUP: "analytics-worker-group"
+  CACHE_TTL_SECONDS: "60"
+  ANALYTICS_TTL_SECONDS: "300"
+  WORKER_MAX_RETRIES: "3"
