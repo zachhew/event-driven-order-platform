@@ -1,6 +1,8 @@
 # Event-Driven Marketplace Order Processing Platform
 
-Production-oriented pet project: backend-система для имитации обработки заказов маркетплейса. Проект показывает работу с FastAPI, PostgreSQL, Redis, MongoDB, RedPanda/Kafka, Docker Compose, GitHub Actions CI и базовыми Kubernetes manifests.
+![CI](https://github.com/zachhew/event-driven-order-platform/actions/workflows/ci.yml/badge.svg)
+
+Production-oriented Python backend project demonstrating event-driven architecture, Redis cache-aside, PostgreSQL persistence, MongoDB raw event storage, RedPanda/Kafka consumers, Docker Compose, GitHub Actions CI and basic Kubernetes deployment manifests.
 
 Первая версия намеренно не содержит LLM/AI-функций. Фокус проекта: Python backend, event-driven architecture, базы данных, кеширование, контейнеризация, CI/CD и основы Kubernetes.
 
